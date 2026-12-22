@@ -12,7 +12,7 @@ export default function FileDropzone({ file, onFile, onRemove, accept, kind, err
       <div className="upload-icon"><Icon name="upload" size={25}/></div>
       <strong>Drop your {kind} here</strong><p>or choose a file from your device</p>
       <button className="button secondary" type="button" onClick={() => input.current?.click()} disabled={disabled}>Browse {kind === 'image' ? 'Images' : 'Files'}</button>
-      <small>{kind === 'image' ? 'PNG, JPG or WebP' : 'MP3, WAV, M4A, OGG or WebM'} · Maximum 25 MB</small>
+      <small>{kind === 'image' ? 'PNG, JPG or WebP' : 'MP3, WAV, M4A, OGG or WebM'} Â· Maximum 25 MB</small>
     </div>
     {file && <div className="selected-file"><div><strong>{file.name}</strong><span>{formatBytes(file.size)}</span></div><div className="file-actions"><button type="button" onClick={() => input.current?.click()} disabled={disabled}>Replace</button><button type="button" onClick={onRemove} disabled={disabled} aria-label="Remove selected file"><Icon name="trash" size={17}/></button></div></div>}
   </div>
