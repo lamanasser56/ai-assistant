@@ -15,5 +15,7 @@ export function normalizeStatus(value, checking = false) {
   return { label: 'Unknown', kind: 'unknown', error }
 }
 export function extractText(data, fields) { if (typeof data === 'string') return data; for (const field of fields) if (typeof data?.[field] === 'string') return data[field]; return '' }
-export function processingTime(data) { const value = data?.processing_time ?? data?.processing_time_seconds ?? data?.duration; if (value === undefined || value === null) return ''; return typeof value === 'number' ? `${value.toFixed(value < 10 ? 2 : 0)} seconds` : String(value) }
+// The Backend returns vLLM's OpenAI-style reply, so the answer is in choices[0].message.content.
+export function chatText(data) { return data?.choices?.[0]?.message?.content ?? '' }
+export function processingTime(data) { const value = data?.processing_seconds ?? data?.processing_time ?? data?.processing_time_seconds ?? data?.duration; if (value === undefined || value === null) return ''; return typeof value === 'number' ? `${value.toFixed(value < 10 ? 2 : 0)} seconds` : String(value) }
 export function formatBytes(bytes) { return bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / 1024 / 1024).toFixed(2)} MB` }
