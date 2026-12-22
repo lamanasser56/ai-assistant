@@ -60,7 +60,7 @@ export default function UploadWorkspace({ mode }) {
       <FileDropzone file={file} onFile={choose} onRemove={reset} kind={isOcr ? 'image' : 'audio'} accept={isOcr ? '.png,.jpg,.jpeg,.webp,image/*' : '.mp3,.wav,.m4a,.ogg,.webm,.flac,.aac,audio/*'} error={error} disabled={loading}/>
       {url && (isOcr ? <div className="image-preview"><img src={url} alt="Selected document preview"/></div> : <audio className="audio-preview" src={url} controls aria-label="Selected audio preview"/>)}
       {error && <div className="notice error" role="alert">{error}</div>}
-      <button className={`button primary wide ${isOcr ? 'orange' : 'green'}`} onClick={submit} disabled={!file || loading}>{loading ? (isOcr ? 'Extracting text&' : 'Transcribing audio&') : <><Icon name={isOcr ? 'scan' : 'mic'} size={18}/>{isOcr ? 'Extract Text' : 'Transcribe Audio'}</>}</button>
+      <button className={`button primary wide ${isOcr ? 'orange' : 'green'}`} onClick={submit} disabled={!file || loading}>{loading ? (isOcr ? 'Extracting text…' : 'Transcribing audio…') : <><Icon name={isOcr ? 'scan' : 'mic'} size={18}/>{isOcr ? 'Extract Text' : 'Transcribe Audio'}</>}</button>
     </section>
     {resultPanel}
   </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icon'
 import { platformApi } from '../services/api'
-import { extractText } from '../utils/data'
+import { chatText } from '../utils/data'
 
 const EXAMPLES = ['Explain how Kubernetes schedules a pod', 'Draft a secure API checklist', 'Summarize the benefits of sovereign AI']
 
@@ -37,7 +37,7 @@ export default function Chat() {
     if (temperature) body.temperature = Number(temperature)
     try {
       const data = await platformApi.chat(body)
-      const response = extractText(data, ['response', 'message', 'content', 'answer']) || 'The model returned an empty response.'
+      const response = chatText(data) || 'The model returned an empty response.'
       setMessages((current) => [...current, { id: requestId, role: 'assistant', content: response }])
     } catch (error) {
       setMessages((current) => [...current, { id: requestId, role: 'error', content: error.message, retryText: content }])
@@ -53,6 +53,6 @@ export default function Chat() {
       {loading && <div className="message-row assistant"><div className="message-avatar"><Icon name="star" size={15}/></div><div className="message-bubble typing" aria-label="Assistant is responding"><span/><span/><span/></div></div>}
       <div ref={endRef}/>
     </div>
-    <div className="composer-wrap"><div className="composer"><label className="sr-only" htmlFor="chat-message">Message Sovereign AI</label><textarea id="chat-message" rows="1" value={draft} disabled={loading} placeholder="Message Sovereign Ai&" onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}/><button onClick={() => send()} disabled={loading || !draft.trim()} aria-label="Send message"><Icon name="send" size={19}/></button></div><small>Enter to send � Shift+Enter for a new line</small></div>
+    <div className="composer-wrap"><div className="composer"><label className="sr-only" htmlFor="chat-message">Message Sovereign AI</label><textarea id="chat-message" rows="1" value={draft} disabled={loading} placeholder="Message Sovereign AI…" onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}/><button onClick={() => send()} disabled={loading || !draft.trim()} aria-label="Send message"><Icon name="send" size={19}/></button></div><small>Enter to send · Shift+Enter for a new line</small></div>
   </section>
 }
